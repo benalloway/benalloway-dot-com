@@ -1,0 +1,77 @@
+---
+/**
+ * Minimal holding page for benalloway.com while the site is unfinished.
+ *
+ * Owner-directed exception (2026-12-21) to ADR-0004 / the @benalloway/ui
+ * design system: the owner asked for the site to be taken down to a single
+ * white-background, black-text “Coming Soon” page with nothing else on it.
+ * Intentionally self-contained (no Base layout, UI primitives, Tailwind,
+ * nav/footer, or scripts) so the holding page has zero app dependencies.
+ */
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Coming Soon — Ben Alloway</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link
+      rel="preload"
+      href="/fonts/instrument-serif-italic-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style is:global>
+      @font-face {
+        font-family: 'Instrument Serif';
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url('/fonts/instrument-serif-italic-latin.woff2') format('woff2');
+      }
+
+      html {
+        color-scheme: light;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        box-sizing: border-box;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 1.5rem;
+        background: #fff;
+        color: #000;
+        font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(3.25rem, 12vw, 8.5rem);
+        font-style: italic;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Coming Soon</h1>
+  </body>
+</html>

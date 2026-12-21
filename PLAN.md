@@ -1,5 +1,10 @@
 # BENALLOWAY.COM
 
+> **Status (2026-12-21):** The live site is held by a minimal “Coming Soon”
+> page (`src/components/ComingSoon.astro` + `src/pages/[...slug].astro`
+> catch-all). The routes listed below are removed from the build until work
+> resumes. See `CHANGES.md`.
+
 ## Summary
 
 Build `benalloway.com` (`benalloway/benalloway-dot-com`) — a fast, mobile-first

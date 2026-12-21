@@ -9,6 +9,29 @@ the previous version).
 
 ---
 
+## 2026-12-21 — Coming soon holding page (site taken down)
+
+Change: benalloway.com now serves only a minimal holding page: white
+background, black Instrument Serif italic “Coming Soon” (self-hosted
+`public/fonts/instrument-serif-italic-latin.woff2`), no nav/footer/scripts.
+All previous routes (`/movies*`, `/articles*`, `/draftkit`, `/api/*`) and
+public assets (`/images/*`, league rules PDF) were removed; a catch-all route
+renders the holding page for any path. Unused app source remains in the repo
+(unrouted) for future work. Owner-directed exception to ADR-0004 / the
+`@benalloway/ui` design system: the holding page is intentionally
+self-contained and black/white instead of Oatmeal/Tailwind/UI primitives
+(same precedent as the documented `/draftkit` exception).
+
+Verify: `npm run check` + `npm run build` green; local `npm run preview` shows
+the page at `/` and on old paths (`/movies`, `/draftkit`, `/api/health`), font
+and favicon 200, removed assets not served; production `https://benalloway.com`
+and `https://www.benalloway.com` show only “Coming Soon” after CI deploy.
+
+Rollback: `git revert <this commit>` and push to `main` (or
+`npx wrangler rollback` for an immediate previous-version revert).
+
+---
+
 ## 2026-10-18 (later) — `/draftkit`: Go-live mode + serverless sync link
 
 Change: Header gains “Go live” toggle (persists in state/backups) — `body.live`

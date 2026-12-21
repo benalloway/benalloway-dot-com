@@ -1,5 +1,12 @@
 # benalloway.com
 
+> **Status (2026-12-21):** The live site is intentionally a minimal “Coming Soon”
+> holding page (`src/components/ComingSoon.astro`, rendered by
+> `src/pages/index.astro` and the `src/pages/[...slug].astro` catch-all).
+> The `/movies*`, `/articles*`, `/draftkit`, and `/api/*` routes and public
+> content assets were removed; the app source below remains in the repo
+> unrouted for future work. See `CHANGES.md`.
+
 Personal wiki, Plex-portable movie collection, and articles — `benalloway.com`
 
 - **Stack:** Astro 7 (SSR) + Cloudflare Workers · Tailwind CSS v4 (`@benalloway/ui`: Oatmeal olive-instrument + Catalyst UI Kit + Ecommerce + MD3 UX)
