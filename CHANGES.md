@@ -9,6 +9,24 @@ the previous version).
 
 ---
 
+## 2026-12-21 (later) — B.A. monogram favicon
+
+Change: Replaced the old photo `public/favicon.ico` with a custom black-and-white
+“B.A.” monogram: black rounded square, white Playfair Display SemiBold Italic
+initials converted to outlines (free SIL OFL 1.1 font). Added
+`public/favicon.svg` (primary) and a multi-size `public/favicon.ico`
+(16/32/48); `ComingSoon.astro` links both.
+
+Verify: `npm run check` + `npm run build` green; local preview and production
+`https://benalloway.com/favicon.svg` / `/favicon.ico` return 200 with the
+correct image types and the ICO contains 16/32/48 frames; old photo favicon is
+no longer served.
+
+Rollback: `git revert <this commit>` and push to `main` (or
+`npx wrangler rollback`).
+
+---
+
 ## 2026-12-21 — Coming soon holding page (site taken down)
 
 Change: benalloway.com now serves only a minimal holding page: white
