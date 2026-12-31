@@ -28,11 +28,21 @@ page for `/`, `/movies`, `/recipes`, and `/deep/path` (SPA fallback), 200 with
 byte-matching `favicon.ico`, `favicon.svg`, and woff2 font, and 307 `/index.html`
 to `/`. Production checks after deploy: `https://benalloway.com` and
 `https://www.benalloway.com` plus `/movies` and `/recipes` show “Coming Soon”,
-favicon/font 200, and `noindex` present.
+favicon/font 200, and `noindex` present. CI run `53036784980` succeeded;
+Cloudflare settings show zero bindings.
 
-Rollback: `npx wrangler rollback` restores the previous Worker version
-(including its SESSION binding; no remote KV data or DNS was deleted). Revert
-the commit to restore repo files.
+Retirement cleanup: removed the Recipes route/redirect/custom domain/DNS and
+the `recipes` Worker, D1 `recipes-db`, empty R2 `recipes-media`, empty KV
+`recipes-session`; removed the orphan `draftkit` Worker/subdomain/DNS and the
+now-empty `benalloway-session` KV. `recipes.benalloway.com` and
+`draftkit.benalloway.com` no longer route; `benalloway.com/recipes` falls
+through to the static holding page. Verified private backups exist before
+deletion.
+
+Rollback: `npx wrangler rollback` restores only the previous Worker code
+version; the deleted KV namespace, Recipes resources, routes, and DNS must be
+recreated separately if a full app rollback is ever required. Revert the
+commit to restore repo files.
 
 ---
 
