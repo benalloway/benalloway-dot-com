@@ -1,13 +1,4 @@
 node_modules/
-dist/
-.astro/
 .wrangler/
 .dev.vars
-*.sqlite
-*.sqlite-journal
 .DS_Store
-.forge/node_modules/
-.sandcastle/logs/
-.sandcastle/worktrees/
-.sandcastle/delivered-issues.txt
-.sandcastle/.env
