@@ -34,8 +34,12 @@ decide *where* (see `docs/agents/triage-labels.md`):
 - `delivery=pr` needs either “Allow GitHub Actions to create and approve pull
   requests” (repo Settings → Actions → General) or a `FORGE_GH_TOKEN` PAT.
 
-## Required GitHub Secrets for `forge.yml`
+## Required GitHub Secrets
+
+CI deploys require `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Keep
+these as repository secrets; never commit their values to source.
+
+For `forge.yml`:
 
 - `OPENCODE_API_KEY` — OpenCode API key for agent runs in GitHub Actions
-- `CLOUDFLARE_API_TOKEN` & `CLOUDFLARE_ACCOUNT_ID` — for automatic production deploy after pushing to `main`
 - `FORGE_GH_TOKEN` (strongly recommended) — fine-grained PAT (`Contents: RW`, `Issues: RW`, `Pull requests: RW`) so factory pushes trigger downstream workflows and PR creation never depends on the repo setting; falls back to `GITHUB_TOKEN` automatically.

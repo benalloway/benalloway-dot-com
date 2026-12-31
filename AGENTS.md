@@ -15,7 +15,7 @@ in `PLAN.md`, `GLOSSARY.md`, and `.sandcastle/CODING_STANDARDS.md`.
   the planner reads; triage roles (`needs-triage` → `ready-for-agent` /
   `ready-for-human`) decide what is agent-ready.
 - `CONTRIBUTING.md` — human-side flow (idea → triage → Forge → merge).
-  `.github/workflows/README.md` — workflow map (`ci.yml` + `forge.yml`).
+  `.github/workflows/README.md` — workflow map (`ci.yml` + `forge.yml` + `review.yml`).
 - `GLOSSARY.md` + `docs/adr/` — domain vocabulary and decisions. Use glossary
   terms verbatim; flag ADR conflicts explicitly.
 
@@ -48,7 +48,8 @@ This repo works alongside two sibling repositories under `/home/benalloway/Work`
   Secrets: `.dev.vars` (gitignored) locally, `wrangler secret put` in prod.
   Forge secrets are repo Actions secrets (`OPENCODE_API_KEY` +
   `FORGE_GH_TOKEN`); local `npm run forge` uses host `opencode` + `gh`
-  auth. Never add Cloudflare account IDs or session keys.
+  auth. Never commit Cloudflare account IDs, API tokens, or session keys to
+  source; the CI workflows use GitHub repository secrets as documented.
 - **Design system (ADR-0004, `@benalloway/ui`):** Tailwind CSS v4
   (`@tailwindcss/vite`) vendored from `@benalloway/ui` (`../ui` via
   `scripts/sync-ui.sh` + `scripts/ui-version.txt`) into `src/components/ui/`
