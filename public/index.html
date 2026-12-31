@@ -1,15 +1,3 @@
----
-/**
- * Minimal holding page for benalloway.com while the site is unfinished.
- *
- * Owner-directed exception (2026-12-21) to ADR-0004 / the @benalloway/ui
- * design system: the owner asked for the site to be taken down to a single
- * white-background, black-text “Coming Soon” page with nothing else on it.
- * Intentionally self-contained (no Base layout, UI primitives, Tailwind,
- * nav/footer, or scripts) so the holding page has zero app dependencies.
- */
----
-
 <!doctype html>
 <html lang="en">
   <head>
@@ -17,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
     <meta name="robots" content="noindex" />
-    <meta name="generator" content={Astro.generator} />
     <title>Coming Soon — Ben Alloway</title>
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -28,7 +15,7 @@
       type="font/woff2"
       crossorigin
     />
-    <style is:global>
+    <style>
       @font-face {
         font-family: 'Instrument Serif';
         font-style: italic;

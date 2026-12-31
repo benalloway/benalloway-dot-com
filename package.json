@@ -1,49 +1,22 @@
 {
   "name": "benalloway-dot-com",
   "version": "1.0.0",
-  "description": "Personal wiki, Plex-portable movie collection, and articles — benalloway.com (Astro 7 + Cloudflare Workers + Tailwind CSS v4)",
+  "private": true,
+  "description": "Static Coming Soon holding page for benalloway.com",
+  "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "wrangler dev",
     "preview": "wrangler dev",
-    "deploy": "npm run build && wrangler deploy -c dist/server/wrangler.json --domain benalloway.com --domain www.benalloway.com",
-    "check": "astro sync && tsc --noEmit",
-    "typecheck": "astro sync && tsc --noEmit",
-    "test": "astro build",
-    "ui:sync": "bash scripts/sync-ui.sh",
-    "forge": "npx tsx .forge/main.ts",
-    "forge:gh": "gh workflow run forge.yml && sleep 2 && gh run watch",
-    "forge:gh:pr": "gh workflow run forge.yml -f delivery=pr && sleep 2 && gh run watch"
+    "deploy": "wrangler deploy"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/benalloway/benalloway-dot-com.git"
   },
-  "keywords": [
-    "astro",
-    "cloudflare-workers",
-    "tailwindcss",
-    "wiki",
-    "plex"
-  ],
   "author": "Ben Alloway",
   "license": "UNLICENSED",
-  "type": "module",
-  "bugs": {
-    "url": "https://github.com/benalloway/benalloway-dot-com/issues"
-  },
   "homepage": "https://benalloway.com",
-  "dependencies": {
-    "@astrojs/cloudflare": "^14.3.3",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.3.5",
-    "tailwindcss": "^4.3.3"
-  },
   "devDependencies": {
-    "@types/node": "^26.6.4",
-    "tsx": "^4.23.15",
-    "typescript": "7.0.2",
-    "wrangler": "^4.147.0",
-    "zod": "^4.6.5"
+    "wrangler": "^4.147.0"
   }
 }
